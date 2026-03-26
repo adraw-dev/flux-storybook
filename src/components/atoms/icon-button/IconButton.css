@@ -1,0 +1,90 @@
+.icon-button-wrapper {
+  --default-iconButton-color: #000;
+  --focus-iconButton-color: #000;
+  --hover-iconButton-color: #000;
+  --pressed-iconButton-color: #000;
+  --active-iconButton-color: #000;
+  --disabled-iconButton-opacity: 0.3;
+
+  display: flex;
+}
+
+.icon-button-container {
+  position: relative;
+  display: inline;
+  width: fit-content;
+}
+
+.iconButton {
+  display: flex;
+  background-color: var(--default-iconButton-color);
+  border: 1px solid var(--default-iconButton-color);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .iconButton:hover {
+    background-color: var(--hover-iconButton-color);
+    border: 1px solid var(--hover-iconButton-color);
+  }
+}
+
+.iconButton:active {
+  background-color: var(--pressed-iconButton-color);
+  border: 1px solid var(--pressed-iconButton-color);
+}
+
+.iconButton:disabled {
+  background-color: var(--default-iconButton-color);
+  border: 1px solid var(--default-iconButton-color);
+  opacity: var(--disabled-iconButton-opacity);
+  cursor: not-allowed;
+}
+
+.iconButton:focus-visible {
+  outline: none;
+  background-color: var(--default-iconButton-color) !important;
+  border: 1px solid #fafafa !important;
+  margin-right: 2px;
+  box-shadow: 0 0 0 2px var(--focus-iconButton-color);
+}
+
+.position-badge {
+  position: absolute;
+  z-index: 5;
+  min-width: 8px;
+  min-height: 8px;
+  background: #d4002a;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.position-badge__small {
+  right: -1px;
+  top: 0;
+}
+
+.position-badge__medium {
+  right: 1px;
+  top: 0;
+}
+
+.position-badge__large {
+  top: 0;
+  right: 0;
+  transform: translate(50%, 0%);
+}
+
+.position-badge__extra-large {
+  right: 0;
+  top: 0;
+  transform: translate(20%, 0%);
+}

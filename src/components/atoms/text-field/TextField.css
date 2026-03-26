@@ -1,0 +1,125 @@
+/*
+ * TextField.css – migrated from Angular's text-field.component.scss
+ */
+
+.containerTextField {
+  --default-input-backgroundColor: #fff;
+  --hover-input-backgroundColor: #fff;
+  --pressed-input-backgroundColor: #fff;
+  --disabled-input-backgroundColor: #fff;
+  --input-placeholderColor: #aaa;
+
+  display: none; /* overridden by inline style once tokens load */
+  width: 100%;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.styleInput::placeholder {
+  color: var(--input-placeholderColor);
+}
+
+.styleInput {
+  background-color: var(--default-input-backgroundColor);
+  border-radius: 4px;
+  width: 100%;
+}
+
+.styleInput:focus {
+  outline: none;
+}
+
+.styleInput.styleInput--with-left-icon {
+  padding-left: 36px !important;
+}
+
+.styleInput.styleInput--with-right-icon {
+  padding-right: 36px !important;
+}
+
+.styleInput.styleInput--with-both-icons {
+  padding-left: 36px !important;
+  padding-right: 36px !important;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: color 0.2s ease;
+  z-index: 1;
+  border: none;
+  background-color: transparent;
+}
+
+.input-icon.input-icon--left {
+  left: 12px;
+}
+
+.input-icon.input-icon--right {
+  right: 10px;
+  cursor: pointer;
+}
+
+.input-icon.input-icon--disabled {
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.input-icon.input-icon--disabled i {
+  cursor: not-allowed !important;
+  pointer-events: none;
+}
+
+.text-error-container {
+  min-height: 0;
+  margin-top: 4px;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.error-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.icon-size--XS {
+  font-size: 10px;
+}
+
+.icon-size--S-M {
+  font-size: 12px;
+}
+
+.labelStyles {
+  padding-bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0px;
+  gap: 4px;
+}
+
+.styleInput:active {
+  background-color: var(--pressed-input-backgroundColor);
+}
+
+.styleInput:hover {
+  background-color: var(--hover-input-backgroundColor);
+}
+
+.styleInput:disabled {
+  background-color: var(--disabled-input-backgroundColor);
+  cursor: not-allowed;
+}

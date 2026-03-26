@@ -1,0 +1,42 @@
+/* ================================================================
+   Global styles – migrated from Angular's styles layer
+   00-settings/_variables.scss  +  02-generic/_reset.scss  +  main.scss
+   ================================================================ */
+
+/* --- @font-face (main.scss) --- */
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Reset (02-generic/_reset.scss) --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Variables as CSS custom props (00-settings/_variables.scss) --- */
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --blue-160: #fafafa;
+  --blue-150: #eeeeef;
+  --blue-120: #dddedf;
+  --blue-100: #c1c3c7;
+  --blue-60: #0155e7;
+
+  --font-family-base: "Red Hat Display", sans-serif;
+}
+
+/* --- Base typography --- */
+body {
+  font-family: var(--font-family-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

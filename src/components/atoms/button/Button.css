@@ -1,0 +1,54 @@
+/*
+ * Button.css – migrated from Angular's button.component.scss
+ * All :host rules are replaced with scoped class selectors.
+ */
+
+.commonButton {
+  --default-button-color: #fff;
+  --focus-button-color: #fff;
+  --hover-button-color: #fff;
+  --pressed-button-color: #fff;
+  --disabled-button-opacity: 0.3;
+
+  display: none; /* set to inline-flex once tokens arrive via style prop */
+  background-color: var(--default-button-color);
+  border: 1px solid var(--default-button-color);
+  gap: 0.5rem;
+  font-family: 'Red Hat Display', sans-serif;
+  cursor: pointer;
+  box-shadow: none;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .commonButton:hover {
+    background-color: var(--hover-button-color);
+    border: 1px solid var(--hover-button-color);
+  }
+}
+
+.commonButton:active {
+  background-color: var(--pressed-button-color);
+  border: 1px solid var(--pressed-button-color);
+}
+
+.commonButton:disabled {
+  background-color: var(--default-button-color);
+  border: 1px solid var(--default-button-color);
+  opacity: var(--disabled-button-opacity);
+  cursor: not-allowed;
+}
+
+.commonButton:focus-visible {
+  outline: none;
+  background-color: var(--default-button-color) !important;
+  border: 1px solid #fafafa !important;
+  margin-right: 2px;
+  box-shadow: 0 0 0 2px var(--focus-button-color);
+}
+
+.styleIcon {
+  min-width: 12px;
+}

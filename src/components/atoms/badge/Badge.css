@@ -1,0 +1,28 @@
+.ui-badge {
+  --badge-color: #ffffff;
+  --badge-font-size: 0px;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+}
+
+.ui-badge-text {
+  color: var(--badge-color);
+  text-align: center;
+  line-height: 30px;
+}
+
+.ui-badge-text__font-weight-normal {
+  font-weight: 500;
+}
+
+.ui-badge-text__font-weight-bold {
+  font-weight: 700;
+}
+
+.ui-badge-icon {
+  font-size: var(--badge-font-size);
+  color: var(--badge-color);
+}

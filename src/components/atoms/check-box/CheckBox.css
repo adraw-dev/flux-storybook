@@ -1,0 +1,143 @@
+/*
+ * CheckBox.css – migrated from Angular's check-box.component.scss
+ */
+
+.checkBox {
+  --default-checkbox-color: #000000;
+  --default-uncheck-background-color: #ffffff;
+  --default-uncheck-border-color: #000000;
+  --hover-checkbox-color: #000000;
+  --pressed-checkbox-color: #000000;
+  --disabled-checkbox-color: #000000;
+  --focus-color: #000000;
+  --checkbox-mark-color: #ffffff;
+  --checkbox-radius: 4px;
+
+  display: inline-flex;
+}
+
+.checkBox__label {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  padding: 5px 8px 5px 5px;
+  cursor: pointer;
+  user-select: none;
+  background-color: transparent;
+  border: none;
+}
+
+.checkBox__label--disabled {
+  cursor: not-allowed;
+  color: var(--disabled-checkbox-color) !important;
+}
+
+.checkBox__label:focus-within {
+  outline: 1px solid var(--focus-color);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.checkBox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.checkBox__box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  margin: 0 8px;
+  background-color: var(--default-uncheck-background-color);
+  border: 1px solid var(--default-uncheck-border-color);
+  border-radius: var(--checkbox-radius);
+  transition:
+    background-color 120ms ease-in-out,
+    border-color 120ms ease-in-out,
+    opacity 120ms ease-in-out;
+}
+
+.checkBox__box::after {
+  content: '';
+  position: absolute;
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+}
+
+.checkBox__text {
+  display: inline-flex;
+  align-items: center;
+}
+
+.checkBox__input:checked + .checkBox__box,
+.checkBox__input:indeterminate + .checkBox__box {
+  background-color: var(--default-checkbox-color);
+  border-color: var(--default-checkbox-color);
+}
+
+.checkBox__input:checked + .checkBox__box::after {
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid var(--checkbox-mark-color);
+  border-bottom: 2px solid var(--checkbox-mark-color);
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 1;
+}
+
+.checkBox__input:indeterminate + .checkBox__box::after,
+.checkBox__box--indeterminate::after {
+  width: 8px;
+  height: 2px;
+  background-color: var(--checkbox-mark-color);
+  border-radius: 999px;
+}
+
+.checkBox__input:indeterminate + .checkBox__box::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .checkBox__label:hover .checkBox__input:not(:checked):not(:indeterminate):not(:disabled) + .checkBox__box {
+    border-color: var(--hover-checkbox-color);
+  }
+
+  .checkBox__label:hover .checkBox__input:checked:not(:disabled) + .checkBox__box,
+  .checkBox__label:hover .checkBox__input:indeterminate:not(:disabled) + .checkBox__box {
+    background-color: var(--hover-checkbox-color);
+    border-color: var(--hover-checkbox-color);
+  }
+}
+
+.checkBox__input:active + .checkBox__box {
+  border-color: var(--pressed-checkbox-color);
+}
+
+.checkBox__input:checked:active + .checkBox__box,
+.checkBox__input:indeterminate:active + .checkBox__box {
+  background-color: var(--pressed-checkbox-color);
+  border-color: var(--pressed-checkbox-color);
+}
+
+.checkBox__input:disabled + .checkBox__box {
+  background-color: var(--default-uncheck-background-color);
+  border-color: var(--disabled-checkbox-color);
+  cursor: not-allowed;
+}
+
+.checkBox__input:checked:disabled + .checkBox__box,
+.checkBox__input:indeterminate:disabled + .checkBox__box {
+  background-color: var(--disabled-checkbox-color);
+  border-color: var(--disabled-checkbox-color);
+  opacity: 0.6;
+}
